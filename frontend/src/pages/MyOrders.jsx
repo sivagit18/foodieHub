@@ -16,7 +16,7 @@ import {
 import Navbar from "../components/Navbar";
 import "./MyOrders.css";
 
-const API = "http://127.0.0.1:8000/api/orders/";
+const API = "https://foodiehub-backend-99ra.onrender.com/api/orders/";
 
 const trackingSteps = [
   "Placed",

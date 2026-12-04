@@ -13,7 +13,7 @@ import {
 import Navbar from "../components/Navbar";
 import "./Profile.css";
 
-const API = "http://127.0.0.1:8000/api/users";
+const API = "https://foodiehub-backend-99ra.onrender.com/api/users";
 
 function Profile() {
   const navigate = useNavigate();

@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import "./Menu.css";
 
-const API = "http://127.0.0.1:8000/api/orders";
+const API = "https://foodiehub-backend-99ra.onrender.com/api/orders";
 
 const fallbackImage =
   "https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=600";

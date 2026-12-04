@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Search, MapPin, ShoppingCart, User, Package } from "lucide-react";
 import "./Navbar.css";
 
-const API = "http://127.0.0.1:8000/api/orders";
+const API = "https://foodiehub-backend-99ra.onrender.com/api/orders";
 
 function Navbar() {
   const navigate = useNavigate();

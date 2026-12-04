@@ -27,7 +27,7 @@ function Home() {
     const fetchRestaurants = async () => {
       try {
         const response = await fetch(
-          "http://127.0.0.1:8000/api/orders/restaurants/"
+          "https://foodiehub-backend-99ra.onrender.com/api/orders/restaurants/"
         );
 
         if (!response.ok) {

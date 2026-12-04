@@ -47,7 +47,7 @@ function Register() {
       setLoading(true);
 
       const response = await fetch(
-        "http://127.0.0.1:8000/api/users/register/",
+        "https://foodiehub-backend-99ra.onrender.com/api/users/register/",
         {
           method: "POST",
           headers: {
