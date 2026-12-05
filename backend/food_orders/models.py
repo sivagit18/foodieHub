@@ -7,7 +7,13 @@ class Restaurant(models.Model):
 
     name = models.CharField(max_length=150, unique=True)
     description = models.TextField(blank=True)
-    image_url = models.URLField(blank=True)
+
+    image_url = models.ImageField(
+        upload_to='restaurants/',
+        blank=True,
+        null=True
+    )
+
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -27,7 +33,13 @@ class Food(models.Model):
     description = models.TextField(blank=True)
     category = models.CharField(max_length=100)
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    image_url = models.URLField(blank=True)
+
+    image_url = models.ImageField(
+        upload_to='foods/',
+        blank=True,
+        null=True
+    )
+
     is_available = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

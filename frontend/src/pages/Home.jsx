@@ -4,6 +4,27 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import "./Home.css";
 
+// LOCAL BACKEND URL - For testing uploaded media images
+const BACKEND_URL = "http://127.0.0.1:8000";
+
+const fallbackImage =
+  "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600";
+
+// Convert Django media path into a complete image URL
+const getImageUrl = (image) => {
+  if (!image) {
+    return fallbackImage;
+  }
+
+  // If image URL is already complete, use it directly
+  if (image.startsWith("http")) {
+    return image;
+  }
+
+  // Convert relative Django media path into full URL
+  return `${BACKEND_URL}${image.startsWith("/") ? "" : "/"}${image}`;
+};
+
 const categories = [
   { name: "Pizza", emoji: "🍕" },
   { name: "Burger", emoji: "🍔" },
@@ -15,9 +36,6 @@ const categories = [
   { name: "Noodles", emoji: "🍜" },
 ];
 
-const fallbackImage =
-  "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600";
-
 function Home() {
   const [restaurants, setRestaurants] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,7 +45,7 @@ function Home() {
     const fetchRestaurants = async () => {
       try {
         const response = await fetch(
-          "https://foodiehub-backend-99ra.onrender.com/api/orders/restaurants/"
+          `${BACKEND_URL}/api/orders/restaurants/`
         );
 
         if (!response.ok) {
@@ -35,8 +53,11 @@ function Home() {
         }
 
         const data = await response.json();
+
         setRestaurants(data.restaurants || []);
       } catch (err) {
+        console.error("Restaurant fetching error:", err);
+
         setError(
           "Unable to load restaurants. Please check your backend server."
         );
@@ -53,6 +74,7 @@ function Home() {
       <Navbar />
 
       <main className="home-container">
+
         {/* Hero Section */}
         <section className="hero">
           <div className="hero-content">
@@ -61,7 +83,8 @@ function Home() {
             </span>
 
             <h1>
-              Delicious Food,<br />
+              Delicious Food,
+              <br />
               Delivered <span>To Your Door.</span>
             </h1>
 
@@ -102,7 +125,9 @@ function Home() {
           <div className="category-grid">
             {categories.map((category) => (
               <Link
-                to={`/menu/category/${encodeURIComponent(category.name)}`}
+                to={`/menu/category/${encodeURIComponent(
+                  category.name
+                )}`}
                 className="category-card"
                 key={category.name}
               >
@@ -143,7 +168,9 @@ function Home() {
           )}
 
           {!loading && error && (
-            <p className="restaurant-error">{error}</p>
+            <p className="restaurant-error">
+              {error}
+            </p>
           )}
 
           {!loading && !error && restaurants.length === 0 && (
@@ -162,14 +189,17 @@ function Home() {
                 >
                   <div className="restaurant-image">
                     <img
-                      src={restaurant.image_url || fallbackImage}
+                      src={getImageUrl(restaurant.image_url)}
                       alt={restaurant.name}
                       onError={(event) => {
+                        event.currentTarget.onerror = null;
                         event.currentTarget.src = fallbackImage;
                       }}
                     />
 
-                    <span className="offer">AVAILABLE</span>
+                    <span className="offer">
+                      AVAILABLE
+                    </span>
                   </div>
 
                   <div className="restaurant-info">
@@ -190,6 +220,7 @@ function Home() {
             </div>
           )}
         </section>
+
       </main>
     </>
   );

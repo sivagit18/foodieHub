@@ -5,6 +5,8 @@ from .models import Order, OrderItem, Restaurant, Food
 
 class RestaurantSerializer(serializers.ModelSerializer):
 
+    image_url = serializers.ImageField(use_url=True, required=False)
+
     class Meta:
         model = Restaurant
         fields = [
@@ -23,6 +25,8 @@ class FoodSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    image_url = serializers.ImageField(use_url=True, required=False)
+
     class Meta:
         model = Food
         fields = [
@@ -36,7 +40,6 @@ class FoodSerializer(serializers.ModelSerializer):
             'image_url',
             'is_available',
         ]
-
 
 class OrderItemSerializer(serializers.ModelSerializer):
 
