@@ -4,24 +4,22 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import "./Home.css";
 
-// LOCAL BACKEND URL - For testing uploaded media images
-const BACKEND_URL = "http://127.0.0.1:8000";
+// LIVE BACKEND URL
+const BACKEND_URL =
+  "https://foodiehub-backend-99ra.onrender.com";
 
 const fallbackImage =
   "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600";
 
-// Convert Django media path into a complete image URL
 const getImageUrl = (image) => {
   if (!image) {
     return fallbackImage;
   }
 
-  // If image URL is already complete, use it directly
   if (image.startsWith("http")) {
     return image;
   }
 
-  // Convert relative Django media path into full URL
   return `${BACKEND_URL}${image.startsWith("/") ? "" : "/"}${image}`;
 };
 
@@ -74,8 +72,6 @@ function Home() {
       <Navbar />
 
       <main className="home-container">
-
-        {/* Hero Section */}
         <section className="hero">
           <div className="hero-content">
             <span className="hero-tag">
@@ -113,7 +109,6 @@ function Home() {
           </div>
         </section>
 
-        {/* Categories Section */}
         <section className="category-section">
           <div className="section-heading">
             <div>
@@ -125,9 +120,7 @@ function Home() {
           <div className="category-grid">
             {categories.map((category) => (
               <Link
-                to={`/menu/category/${encodeURIComponent(
-                  category.name
-                )}`}
+                to={`/menu/category/${encodeURIComponent(category.name)}`}
                 className="category-card"
                 key={category.name}
               >
@@ -138,11 +131,7 @@ function Home() {
           </div>
         </section>
 
-        {/* Restaurants Section */}
-        <section
-          className="restaurant-section"
-          id="restaurants"
-        >
+        <section className="restaurant-section" id="restaurants">
           <div className="section-heading">
             <div>
               <h2>Popular Restaurants</h2>
@@ -168,9 +157,7 @@ function Home() {
           )}
 
           {!loading && error && (
-            <p className="restaurant-error">
-              {error}
-            </p>
+            <p className="restaurant-error">{error}</p>
           )}
 
           {!loading && !error && restaurants.length === 0 && (
@@ -197,9 +184,7 @@ function Home() {
                       }}
                     />
 
-                    <span className="offer">
-                      AVAILABLE
-                    </span>
+                    <span className="offer">AVAILABLE</span>
                   </div>
 
                   <div className="restaurant-info">
@@ -220,7 +205,6 @@ function Home() {
             </div>
           )}
         </section>
-
       </main>
     </>
   );
