@@ -1,3 +1,4 @@
+
 from django.contrib import admin
 from .models import Order, OrderItem, Restaurant, Food
 
@@ -65,11 +66,15 @@ class RestaurantAdmin(admin.ModelAdmin):
 
     list_display = (
         'name',
+        'location',
         'is_active',
         'created_at',
     )
 
-    search_fields = ('name',)
+    search_fields = (
+        'name',
+        'location',
+    )
 
     list_filter = ('is_active',)
 

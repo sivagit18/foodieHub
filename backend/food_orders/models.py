@@ -7,6 +7,7 @@ class Restaurant(models.Model):
 
     name = models.CharField(max_length=150, unique=True)
     description = models.TextField(blank=True)
+    location = models.CharField(max_length=200, blank=True)
 
     # Online restaurant image URL
     image_url = models.URLField(
