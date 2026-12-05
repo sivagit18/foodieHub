@@ -196,6 +196,12 @@ function Home() {
                         "Explore delicious food and enjoy your meal."}
                     </p>
 
+                    {restaurant.location && (
+                      <p className="restaurant-location">
+                        📍 {restaurant.location}
+                      </p>
+                    )}
+
                     <div className="restaurant-meta">
                       <span>🍽️ Food Restaurant</span>
                       <span>✓ Active</span>
