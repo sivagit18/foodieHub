@@ -1,12 +1,30 @@
+
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import "./Menu.css";
 
-const API = "https://foodiehub-backend-99ra.onrender.com/api/orders";
+const BACKEND_URL = import.meta.env.DEV
+  ? "http://127.0.0.1:8000"
+  : "https://foodiehub-backend-99ra.onrender.com";
+
+const API = `${BACKEND_URL}/api/orders`;
 
 const fallbackImage =
   "https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=600";
+
+// Handle online URLs and existing media paths
+const getImageUrl = (image) => {
+  if (!image) {
+    return fallbackImage;
+  }
+
+  if (image.startsWith("http://") || image.startsWith("https://")) {
+    return image;
+  }
+
+  return `${BACKEND_URL}${image.startsWith("/") ? "" : "/"}${image}`;
+};
 
 function Menu() {
   const { restaurantId, categoryName } = useParams();
@@ -196,7 +214,7 @@ function Menu() {
                 <div className="food-card" key={food.id}>
                   <div className="food-image">
                     <img
-                      src={food.image_url || fallbackImage}
+                      src={getImageUrl(food.image_url)}
                       alt={food.name}
                       onError={(event) => {
                         event.currentTarget.onerror = null;

@@ -8,8 +8,9 @@ class Restaurant(models.Model):
     name = models.CharField(max_length=150, unique=True)
     description = models.TextField(blank=True)
 
-    image_url = models.ImageField(
-        upload_to='restaurants/',
+    # Online restaurant image URL
+    image_url = models.URLField(
+        max_length=1000,
         blank=True,
         null=True
     )
@@ -34,8 +35,9 @@ class Food(models.Model):
     category = models.CharField(max_length=100)
     price = models.DecimalField(max_digits=10, decimal_places=2)
 
-    image_url = models.ImageField(
-        upload_to='foods/',
+    # Online food image URL
+    image_url = models.URLField(
+        max_length=1000,
         blank=True,
         null=True
     )
