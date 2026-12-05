@@ -5,8 +5,9 @@ import Navbar from "../components/Navbar";
 import "./Home.css";
 
 // LIVE BACKEND URL
-const BACKEND_URL =
-  "https://foodiehub-backend-99ra.onrender.com";
+const BACKEND_URL = import.meta.env.DEV
+  ? "http://127.0.0.1:8000"
+  : "https://foodiehub-backend-99ra.onrender.com";
 
 const fallbackImage =
   "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600";
