@@ -11,6 +11,7 @@ class RestaurantSerializer(serializers.ModelSerializer):
             'id',
             'name',
             'description',
+            'location',
             'image_url',
             'is_active',
         ]
