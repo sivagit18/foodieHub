@@ -112,14 +112,14 @@ function Navbar() {
       <div className="nav-container">
 
         <Link to="/" className="logo">
-          Foodie<span>Hub.</span>
+          Bite<span>zz.</span>
         </Link>
 
         <div className="location">
           <MapPin size={19} />
           <div>
             <small>Deliver to</small>
-            <h4>Chennai</h4>
+            <h4>Home.</h4>
           </div>
         </div>
 

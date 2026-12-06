@@ -239,7 +239,7 @@ function OrderSuccess() {
 
             <Link to="/" className="home-btn">
               <ShoppingBag size={17} />
-              Continue Shopping
+              Back To Bitezz
             </Link>
           </div>
 
