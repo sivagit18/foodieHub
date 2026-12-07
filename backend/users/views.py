@@ -4,7 +4,8 @@ from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.authtoken.models import Token
-from django.contrib.auth import authenticate
+
+from django.contrib.auth import authenticate, get_user_model
 
 from .serializers import (
     UserRegistrationSerializer,
@@ -12,12 +13,14 @@ from .serializers import (
 )
 
 
+# REGISTER USER
 @api_view(['POST'])
 def register_user(request):
 
     serializer = UserRegistrationSerializer(data=request.data)
 
     if serializer.is_valid():
+
         user = serializer.save()
 
         return Response({
@@ -37,17 +40,39 @@ def register_user(request):
     }, status=status.HTTP_400_BAD_REQUEST)
 
 
+# LOGIN USER - EMAIL OR USERNAME
 @api_view(['POST'])
 def login_user(request):
 
-    username = request.data.get('username')
+    login_value = (
+        request.data.get('username')
+        or request.data.get('email')
+        or ''
+    ).strip()
+
     password = request.data.get('password')
 
-    if not username or not password:
+    if not login_value or not password:
+
         return Response({
             "status": "error",
-            "message": "Username and password are required"
+            "message": "Email/username and password are required"
         }, status=status.HTTP_400_BAD_REQUEST)
+
+    User = get_user_model()
+
+    # Check whether the entered value is an email
+    user_obj = User.objects.filter(
+        email__iexact=login_value
+    ).first()
+
+    # If email exists, get its username.
+    # Otherwise, treat the entered value as username.
+    username = (
+        user_obj.username
+        if user_obj
+        else login_value
+    )
 
     user = authenticate(
         request,
@@ -57,7 +82,16 @@ def login_user(request):
 
     if user is not None:
 
-        token, created = Token.objects.get_or_create(user=user)
+        if not user.is_active:
+
+            return Response({
+                "status": "error",
+                "message": "This account is inactive."
+            }, status=status.HTTP_403_FORBIDDEN)
+
+        token, created = Token.objects.get_or_create(
+            user=user
+        )
 
         return Response({
             "status": "success",
@@ -72,10 +106,11 @@ def login_user(request):
 
     return Response({
         "status": "error",
-        "message": "Invalid username or password"
+        "message": "Invalid email/username or password"
     }, status=status.HTTP_401_UNAUTHORIZED)
 
 
+# GET / UPDATE USER PROFILE
 @api_view(['GET', 'PUT', 'PATCH'])
 @permission_classes([IsAuthenticated])
 def user_profile(request):
@@ -113,6 +148,7 @@ def user_profile(request):
     }, status=status.HTTP_400_BAD_REQUEST)
 
 
+# CHANGE PASSWORD
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def change_password(request):
@@ -122,30 +158,35 @@ def change_password(request):
     confirm_password = request.data.get('confirm_password')
 
     if not old_password or not new_password or not confirm_password:
+
         return Response({
             "status": "error",
             "message": "All password fields are required"
         }, status=status.HTTP_400_BAD_REQUEST)
 
     if not request.user.check_password(old_password):
+
         return Response({
             "status": "error",
             "message": "Current password is incorrect"
         }, status=status.HTTP_400_BAD_REQUEST)
 
     if len(new_password) < 8:
+
         return Response({
             "status": "error",
             "message": "New password must contain at least 8 characters"
         }, status=status.HTTP_400_BAD_REQUEST)
 
     if new_password != confirm_password:
+
         return Response({
             "status": "error",
             "message": "New passwords do not match"
         }, status=status.HTTP_400_BAD_REQUEST)
 
     if old_password == new_password:
+
         return Response({
             "status": "error",
             "message": "New password must be different from current password"
