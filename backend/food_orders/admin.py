@@ -4,6 +4,7 @@ from .models import Order, OrderItem, Restaurant, Food
 
 
 class OrderItemInline(admin.TabularInline):
+
     model = OrderItem
     extra = 0
 
@@ -88,12 +89,14 @@ class FoodAdmin(admin.ModelAdmin):
         'name',
         'restaurant',
         'category',
+        'food_type',
         'price',
         'is_available',
     )
 
     list_filter = (
         'category',
+        'food_type',
         'is_available',
         'restaurant',
     )
@@ -101,6 +104,28 @@ class FoodAdmin(admin.ModelAdmin):
     search_fields = (
         'name',
         'restaurant__name',
+        'category',
+    )
+
+    list_editable = (
+        'category',
+        'food_type',
+        'is_available',
     )
 
     ordering = ('name',)
+
+    fieldsets = (
+        ('Food Information', {
+            'fields': (
+                'restaurant',
+                'name',
+                'description',
+                'category',
+                'food_type',
+                'price',
+                'image_url',
+                'is_available',
+            )
+        }),
+    )

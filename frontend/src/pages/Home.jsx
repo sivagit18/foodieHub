@@ -24,15 +24,16 @@ const getImageUrl = (image) => {
   return `${BACKEND_URL}${image.startsWith("/") ? "" : "/"}${image}`;
 };
 
+// UPDATED FOOD CATEGORIES
 const categories = [
-  { name: "Pizza", emoji: "🍕" },
-  { name: "Burger", emoji: "🍔" },
   { name: "Biryani", emoji: "🍛" },
-  { name: "Dosa", emoji: "🥞" },
-  { name: "Chicken", emoji: "🍗" },
+  { name: "Mandi", emoji: "🍗" },
+  { name: "South Indian", emoji: "🥞" },
+  { name: "Fry Hub", emoji: "🥩" },
+  { name: "Fast Food", emoji: "🍜" },
   { name: "Desserts", emoji: "🍰" },
-  { name: "Drinks", emoji: "🥤" },
-  { name: "Noodles", emoji: "🍜" },
+  { name: "Crave Zone", emoji: "🍔" },
+  { name: "Gravy's", emoji: "🍲" },
 ];
 
 function Home() {
@@ -110,6 +111,7 @@ function Home() {
           </div>
         </section>
 
+        {/* UPDATED CATEGORY SECTION */}
         <section className="category-section">
           <div className="section-heading">
             <div>

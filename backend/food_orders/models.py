@@ -25,6 +25,12 @@ class Restaurant(models.Model):
 
 class Food(models.Model):
 
+    FOOD_TYPES = [
+        ('Veg', 'Veg'),
+        ('Non-Veg', 'Non-Veg'),
+        ('Egg', 'Egg'),
+    ]
+
     restaurant = models.ForeignKey(
         Restaurant,
         on_delete=models.CASCADE,
@@ -33,8 +39,22 @@ class Food(models.Model):
 
     name = models.CharField(max_length=150)
     description = models.TextField(blank=True)
+
+    # Food category: Pizza, Dosa, Burger, Biryani etc.
     category = models.CharField(max_length=100)
-    price = models.DecimalField(max_digits=10, decimal_places=2)
+
+    # Food type: Veg, Non-Veg or Egg
+    food_type = models.CharField(
+        max_length=20,
+        choices=FOOD_TYPES,
+        blank=True,
+        default=""
+    )
+
+    price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
 
     # Online food image URL
     image_url = models.URLField(
@@ -76,7 +96,10 @@ class Order(models.Model):
         related_name='food_orders'
     )
 
-    order_id = models.CharField(max_length=30, unique=True)
+    order_id = models.CharField(
+        max_length=30,
+        unique=True
+    )
 
     full_name = models.CharField(max_length=150)
     phone = models.CharField(max_length=15)
@@ -84,9 +107,20 @@ class Order(models.Model):
     city = models.CharField(max_length=100)
     pincode = models.CharField(max_length=10)
 
-    subtotal = models.DecimalField(max_digits=10, decimal_places=2)
-    delivery_fee = models.DecimalField(max_digits=10, decimal_places=2)
-    total = models.DecimalField(max_digits=10, decimal_places=2)
+    subtotal = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
+
+    delivery_fee = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
+
+    total = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
 
     payment_method = models.CharField(
         max_length=20,
@@ -122,7 +156,12 @@ class OrderItem(models.Model):
 
     food_name = models.CharField(max_length=150)
     restaurant_name = models.CharField(max_length=150)
-    price = models.DecimalField(max_digits=10, decimal_places=2)
+
+    price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
+
     quantity = models.PositiveIntegerField(default=1)
 
     def __str__(self):
