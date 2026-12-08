@@ -274,33 +274,30 @@
 /* RESTAURANT TYPE BADGE */
 
 .restaurant-type {
-  margin: 12px 0;
+  margin: 6px 0;
 }
 
 .type-badge {
   display: inline-block;
-  padding: 5px 12px;
-  border-radius: 6px;
-  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  line-height: 1.4;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
 }
 
 .type-badge.veg {
   background: #e8f7ed;
   color: #16803d;
-  border: 1px solid #c5ebd0;
 }
 
 .type-badge.nonveg {
   background: #fdeaea;
   color: #c62828;
-  border: 1px solid #f5caca;
 }
 
 .type-badge.both {
   background: #fff3d6;
   color: #946200;
-  border: 1px solid #f0dfad;
 }
