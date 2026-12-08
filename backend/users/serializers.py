@@ -43,4 +43,4 @@ class UserProfileSerializer(serializers.ModelSerializer):
             'created_at'
         ]
 
-        read_only_fields = ['id', 'username', 'created_at']
+        read_only_fields = ['id', 'created_at']
