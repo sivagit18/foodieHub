@@ -68,6 +68,7 @@ class RestaurantAdmin(admin.ModelAdmin):
     list_display = (
         'name',
         'location',
+        'restaurant_type',
         'is_active',
         'created_at',
     )
@@ -77,7 +78,10 @@ class RestaurantAdmin(admin.ModelAdmin):
         'location',
     )
 
-    list_filter = ('is_active',)
+    list_filter = (
+        'restaurant_type',
+        'is_active',
+    )
 
     ordering = ('name',)
 

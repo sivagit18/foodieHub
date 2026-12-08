@@ -5,11 +5,22 @@ from django.conf import settings
 
 class Restaurant(models.Model):
 
+    RESTAURANT_TYPES = [
+        ('Veg', 'Veg'),
+        ('Non-Veg', 'Non-Veg'),
+        ('Both', 'Both'),
+    ]
+
     name = models.CharField(max_length=150, unique=True)
     description = models.TextField(blank=True)
     location = models.CharField(max_length=200, blank=True)
 
-    # Online restaurant image URL
+    restaurant_type = models.CharField(
+        max_length=20,
+        choices=RESTAURANT_TYPES,
+        default='Both'
+    )
+
     image_url = models.URLField(
         max_length=1000,
         blank=True,
@@ -28,7 +39,7 @@ class Food(models.Model):
     FOOD_TYPES = [
         ('Veg', 'Veg'),
         ('Non-Veg', 'Non-Veg'),
-        ('Egg', 'Egg'),
+        ('Both', 'Both'),
     ]
 
     restaurant = models.ForeignKey(
@@ -40,10 +51,8 @@ class Food(models.Model):
     name = models.CharField(max_length=150)
     description = models.TextField(blank=True)
 
-    # Food category: Pizza, Dosa, Burger, Biryani etc.
     category = models.CharField(max_length=100)
 
-    # Food type: Veg, Non-Veg or Egg
     food_type = models.CharField(
         max_length=20,
         choices=FOOD_TYPES,
@@ -56,7 +65,6 @@ class Food(models.Model):
         decimal_places=2
     )
 
-    # Online food image URL
     image_url = models.URLField(
         max_length=1000,
         blank=True,

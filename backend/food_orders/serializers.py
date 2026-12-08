@@ -12,6 +12,7 @@ class RestaurantSerializer(serializers.ModelSerializer):
             'name',
             'description',
             'location',
+            'restaurant_type',
             'image_url',
             'is_active',
         ]
@@ -33,6 +34,7 @@ class FoodSerializer(serializers.ModelSerializer):
             'name',
             'description',
             'category',
+            'food_type',
             'price',
             'image_url',
             'is_available',
