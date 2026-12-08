@@ -102,6 +102,7 @@ function Profile() {
         method: "PUT",
         headers: authHeaders,
         body: JSON.stringify({
+          username: profile.username.trim(),
           first_name: profile.first_name,
           last_name: profile.last_name,
           email: profile.email,
@@ -199,7 +200,7 @@ function Profile() {
       <main className="profile-page">
         <div className="profile-heading">
           <h1>My Profile</h1>
-          <p>Manage your FoodieHub account information.</p>
+          <p>Manage your Bitezz account information.</p>
         </div>
 
         {error && <div className="profile-error">{error}</div>}
@@ -219,14 +220,18 @@ function Profile() {
             </div>
 
             <form onSubmit={handleProfileSubmit}>
+
               <div className="profile-field">
                 <label>Username</label>
                 <div className="profile-input-wrapper">
                   <User size={18} />
                   <input
                     type="text"
-                    value={profile.username}
-                    disabled
+                    name="username"
+                    value={profile.username || ""}
+                    onChange={handleProfileChange}
+                    placeholder="Enter username"
+                    required
                   />
                 </div>
               </div>
