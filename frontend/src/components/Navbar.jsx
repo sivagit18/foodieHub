@@ -112,7 +112,7 @@ function Navbar() {
       <div className="nav-container">
 
         <Link to="/" className="logo">
-          Bite<span>zz.</span>
+          Bite<span>zz</span>
         </Link>
 
         <div className="location">
