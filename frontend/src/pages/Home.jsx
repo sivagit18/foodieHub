@@ -24,7 +24,7 @@ const getImageUrl = (image) => {
   return `${BACKEND_URL}${image.startsWith("/") ? "" : "/"}${image}`;
 };
 
-// UPDATED FOOD CATEGORIES
+// FOOD CATEGORIES
 const categories = [
   { name: "Biryani", emoji: "🍛" },
   { name: "Mandi", emoji: "🍗" },
@@ -74,6 +74,7 @@ function Home() {
       <Navbar />
 
       <main className="home-container">
+        {/* HERO SECTION */}
         <section className="hero">
           <div className="hero-content">
             <span className="hero-tag">
@@ -111,7 +112,7 @@ function Home() {
           </div>
         </section>
 
-        {/* UPDATED CATEGORY SECTION */}
+        {/* CATEGORY SECTION */}
         <section className="category-section">
           <div className="section-heading">
             <div>
@@ -134,6 +135,7 @@ function Home() {
           </div>
         </section>
 
+        {/* POPULAR RESTAURANTS */}
         <section className="restaurant-section" id="restaurants">
           <div className="section-heading">
             <div>
@@ -171,46 +173,63 @@ function Home() {
 
           {!loading && !error && restaurants.length > 0 && (
             <div className="restaurant-grid">
-              {restaurants.map((restaurant) => (
-                <Link
-                  to={`/menu/${restaurant.id}`}
-                  className="restaurant-card"
-                  key={restaurant.id}
-                >
-                  <div className="restaurant-image">
-                    <img
-                      src={getImageUrl(restaurant.image_url)}
-                      alt={restaurant.name}
-                      onError={(event) => {
-                        event.currentTarget.onerror = null;
-                        event.currentTarget.src = fallbackImage;
-                      }}
-                    />
+              {restaurants.map((restaurant) => {
+                const restaurantType =
+                  restaurant.restaurant_type || "";
 
-                    <span className="offer">AVAILABLE</span>
-                  </div>
+                const typeClass =
+                  restaurantType.toLowerCase().replace("-", "");
 
-                  <div className="restaurant-info">
-                    <h3>{restaurant.name}</h3>
+                return (
+                  <Link
+                    to={`/menu/${restaurant.id}`}
+                    className="restaurant-card"
+                    key={restaurant.id}
+                  >
+                    <div className="restaurant-image">
+                      <img
+                        src={getImageUrl(restaurant.image_url)}
+                        alt={restaurant.name}
+                        onError={(event) => {
+                          event.currentTarget.onerror = null;
+                          event.currentTarget.src = fallbackImage;
+                        }}
+                      />
 
-                    <p>
-                      {restaurant.description ||
-                        "Explore delicious food and enjoy your meal."}
-                    </p>
-
-                    {restaurant.location && (
-                      <p className="restaurant-location">
-                        📍 {restaurant.location}
-                      </p>
-                    )}
-
-                    <div className="restaurant-meta">
-                      <span>🍽️ Food Restaurant</span>
-                      <span>✓ Active</span>
+                      <span className="offer">AVAILABLE</span>
                     </div>
-                  </div>
-                </Link>
-              ))}
+
+                    <div className="restaurant-info">
+                      <h3>{restaurant.name}</h3>
+
+                      <p>
+                        {restaurant.description ||
+                          "Explore delicious food and enjoy your meal."}
+                      </p>
+
+                      {restaurant.location && (
+                        <p className="restaurant-location">
+                          📍 {restaurant.location}
+                        </p>
+                      )}
+
+                      {/* RESTAURANT TYPE BADGE */}
+                      {restaurantType && (
+                        <div className="restaurant-type">
+                          <span className={`type-badge ${typeClass}`}>
+                            {restaurantType.toUpperCase()}
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="restaurant-meta">
+                        <span>🍽️ Food Restaurant</span>
+                        <span>✓ Active</span>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           )}
         </section>
